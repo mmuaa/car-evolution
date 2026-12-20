@@ -1,0 +1,11 @@
+{
+  "appId": "com.carevolution.game",
+  "appName": "Car Evolution",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#0b1120"
+  }
+}

@@ -1,0 +1,13 @@
+node_modules/
+www/
+.DS_Store
+*.apk
+*.aab
+*.zip
+.crew/
+.crew-run1.log
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/capacitor-cordova-android-plugins/build/
