@@ -700,11 +700,11 @@ const stageName = idx => {
 const IS_YOUTUBE = !!(window.ytgame && ytgame.IN_PLAYABLES_ENV);
 let ytAudioEnabled = true;
 let ytPaused = false;
-// Optional custom REST API URL for non-YouTube web/APK builds (leave '' for YouTube Playables / local rivals)
-const LEADERBOARD_API = '';
+// Global Leaderboard API (auto-disabled on YouTube Playables where external requests are prohibited)
+const LEADERBOARD_API = IS_YOUTUBE ? '' : 'https://carevolution.muharremsarigol.com/leaderboard.php';
 
 let S = {
-  coins: 0, gems: 0,
+  uid: '', coins: 0, gems: 0,
   carLv: EVOS.map(() => [0, 0, 0, 0, 0]),
   bestM: 0, totalM: 0, totalScore: 0, lastRunCoins: 0, maxKmhHit: 0, cleanBestM: 0, stage: 0, runs: 0,
   owned: [true, false, false, false, false, false, false],
@@ -738,6 +738,7 @@ function applyLoadedSave(raw) {
 if (!IS_YOUTUBE) {
   try { applyLoadedSave(localStorage.getItem(SAVE_KEY)); } catch (e) {}
 }
+if (!S.uid) S.uid = 'ce_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
 // Wire YouTube Playables system audio & pause/resume hooks
 if (window.ytgame && ytgame.system) {
   try {
@@ -866,18 +867,24 @@ function save() {
   } catch (e) {}
 }
 
-// Submit best score to YouTube Playables SDK (and optional custom API)
-function submitScore(bestM) {
-  const val = Math.floor(bestM);
-  if (val <= 0) return;
-  if (window.ytgame && ytgame.engagement && ytgame.engagement.sendScore) {
+// Submit score to YouTube Playables SDK + Global Leaderboard API
+function submitScore(bestVal) {
+  const val = Math.floor(bestVal);
+  if (val > 0 && window.ytgame && ytgame.engagement && ytgame.engagement.sendScore) {
     ytgame.engagement.sendScore({ value: val }).catch(() => {});
   }
-  if (LEADERBOARD_API) {
+  if (LEADERBOARD_API && ((S.totalM || 0) > 0 || (S.totalScore || 0) > 0)) {
     fetch(LEADERBOARD_API, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: S.name || T().lbYou, score: val, car: EVOS[S.carIdx].name })
+      body: JSON.stringify({
+        uid: S.uid,
+        name: S.name || T().lbYou,
+        totalM: Math.floor(S.totalM || 0),
+        totalScore: Math.floor(S.totalScore || 0),
+        car: EVOS[S.carIdx].name,
+        flag: S.lang === 'tr' ? '🇹🇷' : '🌍'
+      })
     }).catch(() => {});
   }
 }
@@ -923,7 +930,11 @@ async function renderLeaderboard() {
       const res = await fetch(`${LEADERBOARD_API}?type=${lbMode}`);
       if (res.ok) {
         const data = await res.json();
-        if (Array.isArray(data) && data.length) entries = data.map(r => ({ name: r.name, score: +r.score || 0, flag: r.flag || '🏁', me: false }));
+        if (Array.isArray(data) && data.length) {
+          entries = data
+            .filter(r => r.uid !== S.uid)
+            .map(r => ({ uid: r.uid || '', name: r.name, score: +r.score || 0, flag: r.flag || '🏁', me: false }));
+        }
       }
     } catch (e) {}
   }
