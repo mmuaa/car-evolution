@@ -117,14 +117,14 @@ html,body{width:100%;height:100%;overflow:hidden;background:#070b14;display:flex
 .up-lv{font-size:12px;font-weight:900;letter-spacing:.3px;text-shadow:0 1px 3px rgba(0,0,0,0.45)}
 .up-cost{background:rgba(0,0,0,0.44);border-radius:8px;padding:3px 5px;font-size:10px;font-weight:900;display:flex;align-items:center;gap:3px;color:#ffd54a;width:90%;justify-content:center}
 
-/* Right-Side Floating Rewarded Ad Offer Stack (Free +1 Upgrade & Free Coins) */
-.ad-stack{position:absolute;right:10px;top:36%;transform:translateY(-50%);display:none;flex-direction:column;gap:10px;pointer-events:auto;z-index:6}
-.ad-tile{width:68px;border:1.5px solid rgba(255,235,160,0.55);border-radius:15px;padding:8px 5px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;background:linear-gradient(180deg,rgba(24,34,62,0.9),rgba(12,18,34,0.96));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 20px rgba(0,0,0,0.48),0 0 14px rgba(255,208,54,0.18);transition:transform .12s}
-.ad-tile:active{transform:scale(0.92)}
-.ad-tile-top{display:flex;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:900;color:#fff;line-height:1}
-.ad-tile-top svg{width:19px;height:19px;flex-shrink:0}
-.ad-tile-badge{width:100%;background:linear-gradient(180deg,#ffd84a,#d98200);color:#221200;border-radius:7px;padding:3px 0;font-size:9px;font-weight:900;letter-spacing:.4px;display:flex;align-items:center;justify-content:center;gap:3px}
-.ad-tile-badge svg{width:11px;height:11px}
+/* Right-Side Floating Reward Offer Stack (Free +1 Upgrade, Coins & Gems) */
+.offer-stack{position:absolute;right:10px;top:36%;transform:translateY(-50%);display:none;flex-direction:column;gap:10px;pointer-events:auto;z-index:6}
+.offer-tile{width:68px;border:1.5px solid rgba(255,235,160,0.55);border-radius:15px;padding:8px 5px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;background:linear-gradient(180deg,rgba(24,34,62,0.9),rgba(12,18,34,0.96));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 20px rgba(0,0,0,0.48),0 0 14px rgba(255,208,54,0.18);transition:transform .12s}
+.offer-tile:active{transform:scale(0.92)}
+.offer-tile-top{display:flex;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:900;color:#fff;line-height:1}
+.offer-tile-top svg{width:19px;height:19px;flex-shrink:0}
+.offer-tile-badge{width:100%;background:linear-gradient(180deg,#ffd84a,#d98200);color:#221200;border-radius:7px;padding:3px 0;font-size:9px;font-weight:900;letter-spacing:.4px;display:flex;align-items:center;justify-content:center;gap:3px}
+.offer-tile-badge svg{width:11px;height:11px}
 
 .manual-pad{display:none;align-items:center;justify-content:space-between;gap:10px;pointer-events:none;margin-bottom:2px}
 .steer-btn{pointer-events:auto;width:78px;height:64px;border-radius:18px;border:2px solid rgba(255,255,255,0.32);background:linear-gradient(180deg,rgba(20,32,58,0.82),rgba(10,16,32,0.92));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,0.45);transition:transform .08s,border-color .08s,background .08s;touch-action:none}
@@ -311,19 +311,19 @@ html,body{width:100%;height:100%;overflow:hidden;background:#070b14;display:flex
       <div class="badge-dot" id="garageBadge"></div>
     </button>
 
-    <!-- Right-Side Floating Rewarded Ad Offers (Free +1 Upgrade, Free Coins & Fixed +5 Gems) -->
-    <div class="ad-stack" id="adStack">
-      <button class="ad-tile" id="btnAdUpgrade">
-        <div class="ad-tile-top" id="adUpTop"></div>
-        <div class="ad-tile-badge"><svg viewBox="0 0 24 24" fill="currentColor" style="width:15px;height:15px"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6zm6 2.5v7l6-3.5-6-3.5z"/></svg></div>
+    <!-- Right-Side Floating Reward Offers (Free +1 Upgrade, Free Coins & Fixed +5 Gems) -->
+    <div class="offer-stack" id="offerStack">
+      <button class="offer-tile" id="btnAdUpgrade">
+        <div class="offer-tile-top" id="adUpTop"></div>
+        <div class="offer-tile-badge"><svg viewBox="0 0 24 24" fill="currentColor" style="width:15px;height:15px"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6zm6 2.5v7l6-3.5-6-3.5z"/></svg></div>
       </button>
-      <button class="ad-tile" id="btnAdCoins">
-        <div class="ad-tile-top"><div class="coin-dot" style="width:16px;height:16px"></div><span>+<span id="adCoinAmt">280</span></span></div>
-        <div class="ad-tile-badge"><svg viewBox="0 0 24 24" fill="currentColor" style="width:15px;height:15px"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6zm6 2.5v7l6-3.5-6-3.5z"/></svg></div>
+      <button class="offer-tile" id="btnAdCoins">
+        <div class="offer-tile-top"><div class="coin-dot" style="width:16px;height:16px"></div><span>+<span id="adCoinAmt">280</span></span></div>
+        <div class="offer-tile-badge"><svg viewBox="0 0 24 24" fill="currentColor" style="width:15px;height:15px"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6zm6 2.5v7l6-3.5-6-3.5z"/></svg></div>
       </button>
-      <button class="ad-tile" id="btnAdGems" style="border-color:rgba(126,240,255,0.6)">
-        <div class="ad-tile-top" style="color:#7ef0ff"><span>💎</span><span>+5</span></div>
-        <div class="ad-tile-badge"><svg viewBox="0 0 24 24" fill="currentColor" style="width:15px;height:15px"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6zm6 2.5v7l6-3.5-6-3.5z"/></svg></div>
+      <button class="offer-tile" id="btnAdGems" style="border-color:rgba(126,240,255,0.6)">
+        <div class="offer-tile-top" style="color:#7ef0ff"><span>💎</span><span>+5</span></div>
+        <div class="offer-tile-badge"><svg viewBox="0 0 24 24" fill="currentColor" style="width:15px;height:15px"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6zm6 2.5v7l6-3.5-6-3.5z"/></svg></div>
       </button>
     </div>
 
@@ -623,7 +623,7 @@ const I18N = {
       { sel: '#btnDrive',    t: '🏁 Sürüşe Başla',        d: 'Buraya dokunup otoyola çık! Sürerken ekrana basılı tutarak <b>🔥 Nitro</b> ateşleyebilirsin.' },
       { sel: '#upGrid',      t: '⚡ Aracını Geliştir',    d: 'Motor, Yakıt, Turbo, Şerit Kayma ve Gelir seviyelerini buradan yükselt!' },
       { sel: '#btnGarage',   t: '🚗 3D Garaj & Boya',     d: '7 farklı arabaya 3D galeride göz at, satın al ve özel boyalarla <b>+10% Turbo</b> kazan!' },
-      { sel: '#adStack',     t: '🎁 Hızlı Ödüller',       d: 'Ücretsiz <b>+1 geliştirme</b>, ekstra <b>altın</b> ve <b>+5 Elmas</b> teklifleri buradan gelir.' },
+      { sel: '#offerStack',  t: '🎁 Hızlı Ödüller',       d: 'Ücretsiz <b>+1 geliştirme</b>, ekstra <b>altın</b> ve <b>+5 Elmas</b> teklifleri buradan gelir.' },
       { sel: '#btnSettings', t: '⚙️ Manuel Mod & Ayarlar', d: '<b>Otomatik / Manuel (⬅ ➡ oklar)</b> sürüş modu, müzik/ses, dil ve takma adını buradan değiştir!' }
     ],
     howOk: 'TAMAM',
@@ -673,7 +673,7 @@ const I18N = {
       { sel: '#btnDrive',    t: '🏁 Start Driving',        d: 'Tap here to hit the highway! Hold the screen while driving to fire <b>🔥 Nitro</b>.' },
       { sel: '#upGrid',      t: '⚡ Upgrade Your Car',     d: 'Boost Engine, Fuel, Turbo, Lane Slide & Income right here!' },
       { sel: '#btnGarage',   t: '🚗 3D Garage & Paint',    d: 'Walk around the 3D showroom, unlock 7 cars & buy custom paints for <b>+10% Turbo</b>!' },
-      { sel: '#adStack',     t: '🎁 Quick Rewards',        d: 'Grab free <b>+1 upgrades</b>, bonus <b>coins</b>, and <b>+5 Gems</b> right here.' },
+      { sel: '#offerStack',  t: '🎁 Quick Rewards',        d: 'Grab free <b>+1 upgrades</b>, bonus <b>coins</b>, and <b>+5 Gems</b> right here.' },
       { sel: '#btnSettings', t: '⚙️ Manual Mode & Settings', d: 'Switch <b>Auto / Manual (⬅ ➡ arrows)</b>, music/SFX volume, language & nickname here!' }
     ],
     howOk: 'GOT IT',
@@ -2383,7 +2383,7 @@ function syncUI() {
   $('uiSpeed').style.display = isDriving ? 'block' : 'none';
   $('btnDrive').style.display = isReady ? 'block' : 'none';
   $('btnDrive').textContent = tr.drive;
-  $('adStack').style.display = isReady ? 'flex' : 'none';
+  $('offerStack').style.display = isReady ? 'flex' : 'none';
   if (isReady) {
     if (adOfferUpIdx < 0 || curLvs()[adOfferUpIdx] >= MAX_UP_LV - 1) pickAdUpgradeOffer();
     $('btnAdUpgrade').style.display = adOfferUpIdx >= 0 ? 'flex' : 'none';
@@ -2741,85 +2741,105 @@ function update(dt) {
   if (state === 'run') {
     if (!S.manual) {
       const lvFrac = curLvs()[3] / MAX_UP_LV;
-      // Reaction trigger scales strictly with THIS car's own SLIDE level (0.20s at LV 1 -> 0.56s at MAX!)
-      const detectDist = Math.max(9.0, car.vz * (0.20 + lvFrac * 0.36));
-      // Deep look-ahead (2-3 waves ahead) + separate Wave-2 clearance for smart 2-step pre-positioning!
-      const farHorizon = Math.max(95, detectDist * 5.0);
-      const crossSafeDist = Math.max(8.5, car.vz * (LANE_W / slideSpeed()) + 5.5);
+      const spdLat = slideSpeed();
+      const fwdSpd = Math.max(10, car.vz);
+      // Reaction & planning horizon scale strictly with THIS car's SLIDE level so LV 1 -> LV 9 upgrades truly matter!
+      const detectDist = Math.max(9.0, fwdSpd * (0.20 + lvFrac * 0.36));
+      const preDist = detectDist * (1.25 + lvFrac * 1.15);
+      const farHorizon = Math.max(115, detectDist * 6.5);
+      const crossSafeDist = Math.max(8.5, fwdSpd * (LANE_W / spdLat) + 5.5);
+
+      // 1) Collect nearest clearance per lane + cluster upcoming traffic into up to 4 real Waves!
       const clear = [999, 999, 999];
-      const clearWave2 = [999, 999, 999];
-      const wave1Cut = Math.max(12, detectDist * 0.95);
+      const upcoming = [];
       for (const t of traffic) {
         const dist = car.z - t.z;
         if (dist < -4.5 || dist > farHorizon) continue;
         const li = t.lane + 1;
         const d = dist < 0 ? 0 : dist;
         if (d < clear[li]) clear[li] = d;
-        if (dist > wave1Cut && dist < clearWave2[li]) clearWave2[li] = dist;
+        if (dist > -1.5) upcoming.push({ d, li });
       }
+      upcoming.sort((a, b) => a.d - b.d);
+
+      const waves = [];
+      for (const u of upcoming) {
+        const lastW = waves[waves.length - 1];
+        if (!lastW || u.d - lastW.minD > 10.5) {
+          if (waves.length >= 4) break;
+          const b = [false, false, false]; b[u.li] = true;
+          waves.push({ minD: u.d, maxD: u.d, blocked: b });
+        } else {
+          lastW.maxD = Math.max(lastW.maxD, u.d);
+          lastW.blocked[u.li] = true;
+        }
+      }
+
       const curLi = car.lane + 1;
-      // Fuel urgency: if tank is already >70%, don't take risky detours for fuel barrels!
-      const fuelUrgency = car.fuel < 0.35 ? 16 : (car.fuel < 0.70 ? 6 : 1);
-
-      // Check if we're on an edge lane (-1 or +1) and the OPPOSITE edge is the ONLY open lane in Wave 2:
-      // Pre-position into CENTER (0) early so we only need 1 lane shift once Wave 1 passes!
-      const oppLane = -car.lane;
-      const needPreCenter = (car.lane !== 0)
-        && (clearWave2[oppLane + 1] > clearWave2[curLi] + 18)
-        && (clearWave2[1] < clearWave2[oppLane + 1] - 18)
-        && (clear[1] > crossSafeDist)
-        && (clear[curLi] < farHorizon * 0.75);
-
-      if (clear[curLi] < detectDist) {
-        let bestLane = car.lane, bestScore = clear[curLi] + 4;
-        for (let l = -1; l <= 1; l++) {
-          if (l === car.lane) continue;
-          // Never cut across a 2-lane jump (-1 <-> +1) while the CENTER lane is blocked right next to/ahead of us!
-          if (Math.abs(l - car.lane) === 2 && clear[1] < crossSafeDist) continue;
-          const li = l + 1;
-          const laneClear = clear[li];
-          // Bonus if this lane also has a fuel barrel ahead & is genuinely safe
-          let bonus = 0;
-          if (laneClear > detectDist * 1.35) {
-            for (const f of fuelCans) {
-              if (!f.got && f.lane === l) {
-                const fd = car.z - f.z;
-                if (fd > 4 && fd < laneClear - 6 && fd < farHorizon * 0.55) { bonus += fuelUrgency; break; }
+      // 2) Backward 4-Wave Dynamic Programming: finds the physically reachable path through up to 4 waves ahead!
+      let plannedLane = car.lane;
+      if (waves.length > 0) {
+        const W = waves.length;
+        const dp = Array.from({ length: W }, () => [0, 0, 0]);
+        for (let w = W - 1; w >= 0; w--) {
+          for (let li = 0; li < 3; li++) {
+            const crashPen = waves[w].blocked[li] ? 1000 : 0;
+            if (w === W - 1) {
+              dp[w][li] = crashPen + (li === 1 ? 0 : 0.8);
+            } else {
+              const gapZ = Math.max(4, waves[w + 1].minD - waves[w].maxD);
+              const tAvail = gapZ / fwdSpd;
+              let bestNext = 1e9;
+              for (let nl = 0; nl < 3; nl++) {
+                const shiftLanes = Math.abs(nl - li);
+                const tNeed = (shiftLanes * LANE_W) / spdLat;
+                // Physical SLIDE speed feasibility check: tight gaps stay impossible at low SLIDE, clean at MAX SLIDE!
+                const tightPen = tNeed > tAvail * 0.90 ? (180 + (tNeed - tAvail) * 400) : 0;
+                const moveCost = shiftLanes * 2.5 + (shiftLanes === 2 ? 4 : 0);
+                const total = dp[w + 1][nl] + moveCost + tightPen;
+                if (total < bestNext) bestNext = total;
               }
+              dp[w][li] = crashPen + bestNext;
             }
           }
-          // Prefer stepping toward Wave-2's open lane (e.g. step into CENTER first if opposite edge is Wave-2's escape)
-          const wave2Pull = (l === 0 && needPreCenter) ? 14 : 0;
-          const movePen = Math.abs(l - car.lane) * 6;
-          const centerBias = (l === 0) ? 1.5 : 0;
-          const sc = laneClear + bonus + wave2Pull + centerBias - movePen;
-          if (sc > bestScore) { bestScore = sc; bestLane = l; }
         }
-        if (bestLane !== car.lane) { car.lane = bestLane; sfx.lane(); }
-      } else if (needPreCenter) {
-        // Smart 2-step pre-positioning: move to CENTER now while safe, ready to slip into the opposite edge right after Wave 1!
-        car.lane = 0;
-        sfx.lane();
+
+        // Evaluate best lane for Wave 0 from our current lane
+        const w0Time = Math.max(0.02, waves[0].minD / fwdSpd);
+        let bestLi = curLi, bestCost = 1e9;
+        for (let li = 0; li < 3; li++) {
+          const shiftLanes = Math.abs(li - curLi);
+          // Never cut across a 2-lane jump (-1 <-> +1) while CENTER is blocked right next to us!
+          if (shiftLanes === 2 && clear[1] < crossSafeDist) continue;
+          const tNeed = (shiftLanes * LANE_W) / spdLat;
+          const tightPen = tNeed > w0Time * 0.95 ? (140 + (tNeed - w0Time) * 350) : 0;
+          const stayBonus = (li === curLi) ? -1.8 : 0;
+          const cost = dp[0][li] + shiftLanes * 2.2 + tightPen + stayBonus;
+          if (cost < bestCost) { bestCost = cost; bestLi = li; }
+        }
+        plannedLane = bestLi - 1;
+      }
+
+      // 3) Act on the 4-wave plan when Wave 0 is within reaction/pre-position distance (scaled by SLIDE LV!)
+      if (clear[curLi] < detectDist || (waves.length > 0 && waves[0].minD < preDist && plannedLane !== car.lane && clear[plannedLane + 1] > crossSafeDist)) {
+        if (plannedLane !== car.lane) { car.lane = plannedLane; sfx.lane(); }
       } else {
+        // Safe opportunistic Fuel / Turbo pickup (NEVER traps you or overrides a tight upcoming wave!)
         let want = car.lane;
         const safeSeekDist = Math.max(28, detectDist * 2.4);
-        // Only chase fuel barrels if tank isn't already nearly full AND the target lane stays clear!
-        if (car.fuel < 0.78) {
+        const w0Safe = !waves.length || waves[0].minD > preDist;
+        if (w0Safe && car.fuel < 0.78) {
           for (const f of fuelCans) {
             if (f.got) continue;
             const dist = car.z - f.z;
-            if (dist > 4 && dist < detectDist * 1.1 && clear[f.lane + 1] > safeSeekDist && clearWave2[f.lane + 1] > safeSeekDist) {
-              want = f.lane; break;
-            }
+            if (dist > 4 && dist < detectDist * 1.1 && clear[f.lane + 1] > safeSeekDist) { want = f.lane; break; }
           }
         }
-        if (want === car.lane) {
+        if (w0Safe && want === car.lane) {
           for (const p of pads) {
             if (p.hit) continue;
             const dist = car.z - p.z;
-            if (dist > 4 && dist < detectDist * 1.0 && clear[p.lane + 1] > safeSeekDist && clearWave2[p.lane + 1] > safeSeekDist) {
-              want = p.lane; break;
-            }
+            if (dist > 4 && dist < detectDist * 1.0 && clear[p.lane + 1] > safeSeekDist) { want = p.lane; break; }
           }
         }
         if (want !== car.lane && Math.abs(want - car.lane) === 1) { car.lane = want; sfx.lane(); }
@@ -3040,6 +3060,7 @@ function showTourStep(idx) {
   if (el) {
     requestAnimationFrame(() => {
       const r = el.getBoundingClientRect();
+      if (r.width < 4 || r.height < 4) { showTourStep(idx + 1); return; }
       const pad = 6;
       const isLeftEdge = (r.left - appRect.left) <= 2;
       const isRightEdge = (appRect.right - r.right) <= 2;
