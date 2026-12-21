@@ -4,6 +4,10 @@ www/
 *.apk
 *.aab
 *.zip
+*.jks
+*.keystore
+keystore.properties
+store-assets/
 .crew/
 .crew-run1.log
 android/.gradle/

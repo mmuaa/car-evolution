@@ -1168,8 +1168,8 @@ function tone(f, dur, type, vol, slide, delay) {
 /* ============================== REWARDED AD / ADMOB BRIDGE ============== */
 const ADS_ENABLED = true;
 const ADMOB_REWARDED_ID = 'ca-app-pub-7647512394981211/7746007811';
-// Keep true while testing on your own phone (shows safe AdMob test video); set false for Play Store release build!
-const ADMOB_IS_TESTING = true;
+// Production AdMob mode for Google Play Store release!
+const ADMOB_IS_TESTING = false;
 
 let admobReady = false, admobPreloaded = false;
 async function preloadRewardAd() {

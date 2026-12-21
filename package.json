@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "sync": "rm -rf www && mkdir -p www && cp index.html www/ && cp -R assets vendor www/ && npx cap sync android",
-    "apk": "npm run sync && cd android && ./gradlew assembleDebug"
+    "apk": "npm run sync && cd android && ./gradlew assembleDebug",
+    "aab": "npm run sync && cd android && ./gradlew bundleRelease"
   },
   "keywords": [],
   "author": "",
