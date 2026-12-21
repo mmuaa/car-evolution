@@ -867,25 +867,39 @@ function save() {
   } catch (e) {}
 }
 
-// Submit score to YouTube Playables SDK + Global Leaderboard API
-function submitScore(bestVal) {
+// HMAC-SHA256 signer (Web Crypto API) for hardened Leaderboard API submissions
+const CE_LB_SECRET = 'cE_9xK4mP2vR7wQ1zL8nB5tY3hJ6fD0s';
+async function signScorePayload(msg) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', enc.encode(CE_LB_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const buf = await crypto.subtle.sign('HMAC', key, enc.encode(msg));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+// Submit score to YouTube Playables SDK + Hardened Global Leaderboard API
+async function submitScore(bestVal) {
   const val = Math.floor(bestVal);
   if (val > 0 && window.ytgame && ytgame.engagement && ytgame.engagement.sendScore) {
     ytgame.engagement.sendScore({ value: val }).catch(() => {});
   }
-  if (LEADERBOARD_API && ((S.totalM || 0) > 0 || (S.totalScore || 0) > 0)) {
-    fetch(LEADERBOARD_API, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        uid: S.uid,
-        name: S.name || T().lbYou,
-        totalM: Math.floor(S.totalM || 0),
-        totalScore: Math.floor(S.totalScore || 0),
-        car: EVOS[S.carIdx].name,
-        flag: S.lang === 'tr' ? '🇹🇷' : '🌍'
-      })
-    }).catch(() => {});
+  const totalM = Math.floor(S.totalM || 0);
+  const totalScore = Math.floor(S.totalScore || 0);
+  if (LEADERBOARD_API && (totalM > 0 || totalScore > 0) && window.crypto?.subtle) {
+    try {
+      const ts = Math.floor(Date.now() / 1000);
+      const sig = await signScorePayload(`${S.uid}|${totalM}|${totalScore}|${ts}`);
+      fetch(LEADERBOARD_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          uid: S.uid,
+          name: S.name || T().lbYou,
+          totalM, totalScore, ts, sig,
+          car: EVOS[S.carIdx].name,
+          flag: S.lang === 'tr' ? '🇹🇷' : '🌍'
+        })
+      }).catch(() => {});
+    } catch (e) {}
   }
 }
 
