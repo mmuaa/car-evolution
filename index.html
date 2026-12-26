@@ -860,12 +860,79 @@ function renderAchievements() {
     list.appendChild(row);
   }
 }
+let pgSignedIn = false, pgCloudTimer = null;
+function mergeCloudSave(raw) {
+  if (!raw) return false;
+  try {
+    const d = JSON.parse(raw);
+    if (!d || typeof d !== 'object') return false;
+    // Smartly keep the higher progress between local device & Google Play Cloud!
+    if ((d.runs || 0) > (S.runs || 0) || (d.totalM || 0) > (S.totalM || 0) || (d.stage || 0) > (S.stage || 0)) {
+      S.coins = Math.max(S.coins || 0, d.coins || 0);
+      S.gems = Math.max(S.gems || 0, d.gems || 0);
+      S.stage = Math.max(S.stage || 0, d.stage || 0);
+      S.runs = Math.max(S.runs || 0, d.runs || 0);
+      S.bestM = Math.max(S.bestM || 0, d.bestM || 0);
+      S.totalM = Math.max(S.totalM || 0, d.totalM || 0);
+      S.totalScore = Math.max(S.totalScore || 0, d.totalScore || 0);
+      S.maxKmhHit = Math.max(S.maxKmhHit || 0, d.maxKmhHit || 0);
+      S.cleanBestM = Math.max(S.cleanBestM || 0, d.cleanBestM || 0);
+      if (Array.isArray(d.owned)) S.owned = EVOS.map((_, i) => !!(S.owned[i] || d.owned[i]));
+      if (Array.isArray(d.carLv)) {
+        S.carLv = EVOS.map((_, i) => {
+          const loc = S.carLv[i] || [0,0,0,0,0];
+          const cld = Array.isArray(d.carLv[i]) ? d.carLv[i] : [0,0,0,0,0];
+          return loc.map((v, k) => Math.max(v || 0, cld[k] || 0));
+        });
+      }
+      if (d.achClaimed && typeof d.achClaimed === 'object') Object.assign(S.achClaimed, d.achClaimed);
+      if (d.ownedPaints && typeof d.ownedPaints === 'object') {
+        for (const k of Object.keys(d.ownedPaints)) {
+          const merged = new Set([...(S.ownedPaints[k] || []), ...(d.ownedPaints[k] || [])]);
+          S.ownedPaints[k] = [...merged];
+        }
+      }
+      if (d.name && !S.name) S.name = d.name;
+      if (d.tourDone) S.tourDone = true;
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
+async function initPlayGames() {
+  const pg = window.Capacitor?.Plugins?.PlayGames;
+  if (!pg) return;
+  try {
+    const res = await pg.signIn();
+    if (res && res.signedIn) {
+      pgSignedIn = true;
+      if (res.playerId) S.uid = 'pg_' + String(res.playerId).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32);
+      if (res.displayName && !S.name) S.name = String(res.displayName).trim().slice(0, 14);
+      const cld = await pg.loadCloudSave();
+      if (cld && cld.ok && cld.data && mergeCloudSave(cld.data)) {
+        try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) {}
+        resetToStart();
+      } else {
+        save();
+        syncUI();
+      }
+    }
+  } catch (e) {}
+}
+
 function save() {
   try {
     const str = JSON.stringify(S);
     localStorage.setItem(SAVE_KEY, str);
     // YouTube Playables Cloud Save hook
     if (window.ytgame && ytgame.game && ytgame.game.saveData) ytgame.game.saveData(str).catch(() => {});
+    // Google Play Games Cloud Save (debounced 2.5s so rapid upgrades batch cleanly)
+    const pg = window.Capacitor?.Plugins?.PlayGames;
+    if (pg && pgSignedIn) {
+      clearTimeout(pgCloudTimer);
+      pgCloudTimer = setTimeout(() => { pg.saveCloudSave({ data: str }).catch(() => {}); }, 2500);
+    }
   } catch (e) {}
 }
 
@@ -3378,6 +3445,7 @@ window.addEventListener('keyup', e => {
   await loadAllAssets();
   resetToStart();
   sendTelemetry('launch');
+  initPlayGames();
   renderer.render(scene, camera);
   if (window.ytgame && ytgame.game) {
     try {
