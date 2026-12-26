@@ -701,8 +701,9 @@ const stageName = idx => {
 const IS_YOUTUBE = !!(window.ytgame && ytgame.IN_PLAYABLES_ENV);
 let ytAudioEnabled = true;
 let ytPaused = false;
-// Global Leaderboard API (auto-disabled on YouTube Playables where external requests are prohibited)
+// Global Leaderboard & Funnel Telemetry APIs (auto-disabled on YouTube Playables where external requests are prohibited)
 const LEADERBOARD_API = IS_YOUTUBE ? '' : 'https://carevolution.muharremsarigol.com/leaderboard.php';
+const TELEMETRY_API   = IS_YOUTUBE ? '' : 'https://carevolution.muharremsarigol.com/telemetry.php';
 
 let S = {
   uid: '', coins: 0, gems: 0,
@@ -875,6 +876,31 @@ async function signScorePayload(msg) {
   const key = await crypto.subtle.importKey('raw', enc.encode(CE_LB_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   const buf = await crypto.subtle.sign('HMAC', key, enc.encode(msg));
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+// Send lightweight player funnel & drop-off snapshot to self-hosted Telemetry API
+async function sendTelemetry(eventName, extra = {}) {
+  if (!TELEMETRY_API || !window.crypto?.subtle) return;
+  try {
+    const ts = Math.floor(Date.now() / 1000);
+    const sig = await signScorePayload(`${S.uid}|${eventName}|${ts}`);
+    const platform = window.Capacitor ? 'android' : 'web';
+    fetch(TELEMETRY_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        uid: S.uid, event: eventName, ts, sig, platform,
+        name: S.name || T().lbYou,
+        stage: S.stage, carIdx: S.carIdx, carName: EVOS[S.carIdx].name,
+        ownedCnt: S.owned.filter(Boolean).length,
+        upPct: carUpPct(S.carIdx),
+        runs: S.runs, bestM: Math.floor(S.bestM || 0), totalM: Math.floor(S.totalM || 0),
+        coins: Math.floor(S.coins || 0), gems: Math.floor(S.gems || 0),
+        manual: !!S.manual, lang: S.lang,
+        ...extra
+      })
+    }).catch(() => {});
+  } catch (e) {}
 }
 
 // Submit score to YouTube Playables SDK + Hardened Global Leaderboard API
@@ -2655,6 +2681,9 @@ function finishRun() {
   S.totalScore = (S.totalScore || 0) + runScore;
   if (runDist > S.bestM) S.bestM = runDist;
   submitScore(S.totalScore);
+  sendTelemetry(car.stageCleared ? 'stage_clear' : 'run_end', {
+    cleared: !!car.stageCleared, lastDist: runDist, lastHits: car.hitsTaken
+  });
   if (car.hitsTaken === 0 && car.distM > S.cleanBestM) S.cleanBestM = runDist;
   save();
 
@@ -3348,6 +3377,7 @@ window.addEventListener('keyup', e => {
   }
   await loadAllAssets();
   resetToStart();
+  sendTelemetry('launch');
   renderer.render(scene, camera);
   if (window.ytgame && ytgame.game) {
     try {
