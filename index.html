@@ -1078,7 +1078,7 @@ const carTopKmh    = (idx = S.carIdx) => {
 };
 const topSpeed     = () => kmhToUnits(carTopKmh());
 const accelRate    = () => 1.35 + curLvs()[0] * 0.18;
-const fuelDuration = () => 5.6 + curLvs()[1] * 1.60 + S.carIdx * 2.4;
+const fuelDuration = () => 6.0 + curLvs()[1] * 1.60 + S.carIdx * 2.4;
 const turboMul     = () => 1.08 + curLvs()[2] * 0.05 + (hasBoostPaint() ? 0.10 : 0);
 const turboBurn    = () => Math.max(1.25, 1.85 - curLvs()[2] * 0.06);
 // Per-car SLIDE speed: Smarty LV 1 starts heavy (2.0 u/s), higher-tier cars start with a smooth tier floor so upgrading cars never feels like a downgrade!
