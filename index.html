@@ -514,15 +514,16 @@ const ROAD_W = 10.2;         // 3-lane highway width
 const UNITS_PER_M = 1.6;     // 1.6 Three.js meters = 1 display meter
 const SAVE_KEY = 'car_evo_3d_prod1';
 
-// 7 Campaign Stages matching the 7 cars (Final Stage 7 = 7000 m, beatable with maxed Tristar Racer!) -> unlocks Endless Mode!
+// 8 Campaign Stages (4 biomes × 2 rounds! Final Stage 8 = 9500 m, calibrated for maxed Tristar Racer!) -> unlocks Endless Mode!
 const STAGES = [
-  { name: 'SUNNY HIGHWAY',      biome: 0, targetM: 600,  reward: 250,   trafGap: 26, trafKmh: 42 },
-  { name: 'DESERT EXPRESS',     biome: 1, targetM: 1200, reward: 650,   trafGap: 24, trafKmh: 62 },
-  { name: 'NEON AUTOBAHN',      biome: 2, targetM: 2000, reward: 1600,  trafGap: 22, trafKmh: 82 },
-  { name: 'VOLCANO OVERPASS',   biome: 3, targetM: 3000, reward: 3800,  trafGap: 21, trafKmh: 100 },
-  { name: 'SUNNY HIGHWAY PRO',  biome: 0, targetM: 4200, reward: 8500,  trafGap: 20, trafKmh: 118 },
-  { name: 'DESERT EXPRESS PRO', biome: 1, targetM: 5600, reward: 18000, trafGap: 19, trafKmh: 135 },
-  { name: 'NEON FINAL',         biome: 2, targetM: 7000, reward: 50000, trafGap: 18, trafKmh: 150 }
+  { name: 'SUNNY HIGHWAY',       biome: 0, targetM: 650,  reward: 250,   trafGap: 26, trafKmh: 42 },
+  { name: 'DESERT EXPRESS',      biome: 1, targetM: 1350, reward: 700,   trafGap: 24, trafKmh: 62 },
+  { name: 'NEON AUTOBAHN',       biome: 2, targetM: 2300, reward: 1800,  trafGap: 22, trafKmh: 82 },
+  { name: 'VOLCANO OVERPASS',    biome: 3, targetM: 3500, reward: 4200,  trafGap: 21, trafKmh: 100 },
+  { name: 'SUNNY HIGHWAY PRO',   biome: 0, targetM: 4900, reward: 9500,  trafGap: 20, trafKmh: 118 },
+  { name: 'DESERT EXPRESS PRO',  biome: 1, targetM: 6400, reward: 20000, trafGap: 19, trafKmh: 135 },
+  { name: 'NEON AUTOBAHN PRO',   biome: 2, targetM: 8000, reward: 40000, trafGap: 18, trafKmh: 150 },
+  { name: 'VOLCANO FINAL',       biome: 3, targetM: 9500, reward: 85000, trafGap: 18, trafKmh: 162 }
 ];
 function stageInfo(idx) {
   if (idx < STAGES.length) {
@@ -778,7 +779,7 @@ const ACHIEVEMENTS = [
   { id: 'spd_200',   gems: 20, tr: ['Hız Tutkunu', '200 km/h hıza ulaş'],              en: ['Speed Demon', 'Hit 200 km/h'],                      ok: () => S.maxKmhHit >= 200 },
   { id: 'ups_15',    gems: 20, tr: ['Usta Tamirci', 'Toplam 15 geliştirme yap'],       en: ['Master Tuner', 'Buy 15 total upgrades'],            ok: () => totalAllUps() >= 15 },
   { id: 'all_cars',  gems: 50, tr: ['Koleksiyoncu', 'Tüm 7 arabayı satın al'],         en: ['Collector', 'Own all 7 cars'],                      ok: () => S.owned.every(Boolean) },
-  { id: 'champ',     gems: 25, tr: ['🏆 Otoyol Şampiyonu', 'Final 7. Bölümü (7000 m) bitir'], en: ['🏆 Highway Champion', 'Clear Final Stage 7 (7000 m)'], ok: () => S.stage >= STAGES.length }
+  { id: 'champ',     gems: 25, tr: ['🏆 Otoyol Şampiyonu', 'Final 8. Bölümü (9500 m) bitir'], en: ['🏆 Highway Champion', 'Clear Final Stage 8 (9500 m)'], ok: () => S.stage >= STAGES.length }
 ];
 const CAR_MILESTONES = [25, 50, 75, 100];
 
